@@ -37,28 +37,23 @@ def bearing_and_distance(point_1, point_2):
 	distance = round(hypot(delta_x, delta_y), 2)
 	bearing = "No definido"
  
-	if delta_x > 0 and delta_y > 0:
+	if delta_x >= 0 and delta_y > 0:
 		bearing = "N {} E".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
 
-	elif delta_x > 0 and delta_y < 0:
+	elif delta_x >= 0 and delta_y < 0:
 		bearing = "S {} E".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
 
-	elif delta_y < 0 and delta_y < 0:
-		bearing = "S {} W".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))	
+	elif delta_x < 0 and delta_y < 0:
+		bearing = "S {} W".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
 
 	elif delta_x < 0 and delta_y > 0:
 		bearing = "N {} W".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
 
+	# Con dy = 0 no se puede dividir: el rumbo es 90° exacto.
 	elif delta_x > 0 and delta_y == 0:
 		bearing = "N 90°00' E"
-	
-	elif delta_x == 0 and delta_y < 0:
-		bearing = "S 00°00' E"
 
 	elif delta_x < 0 and delta_y == 0:
 		bearing = "N 90°00' W"
-	
-	elif delta_x == 0 and delta_y > 0:
-		bearing = "N 00°00' E"
   
 	return (bearing, round(distance, 2))
