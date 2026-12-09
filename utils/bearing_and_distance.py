@@ -1,4 +1,4 @@
-from math import atan, pi, atan, hypot
+from math import atan, degrees, hypot
 
 def to_dms(angle, c):
 	if angle < 0:
@@ -38,16 +38,16 @@ def bearing_and_distance(point_1, point_2):
 	bearing = "No definido"
  
 	if delta_x >= 0 and delta_y > 0:
-		bearing = "N {} E".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
+		bearing = "N {} E".format(to_dms(degrees(atan(delta_x/delta_y)), 2))
 
 	elif delta_x >= 0 and delta_y < 0:
-		bearing = "S {} E".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
+		bearing = "S {} E".format(to_dms(degrees(atan(delta_x/delta_y)), 2))
 
 	elif delta_x < 0 and delta_y < 0:
-		bearing = "S {} W".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
+		bearing = "S {} W".format(to_dms(degrees(atan(delta_x/delta_y)), 2))
 
 	elif delta_x < 0 and delta_y > 0:
-		bearing = "N {} W".format(to_dms(atan(delta_x/delta_y)*(180/pi), 2))
+		bearing = "N {} W".format(to_dms(degrees(atan(delta_x/delta_y)), 2))
 
 	# Con dy = 0 no se puede dividir: el rumbo es 90° exacto.
 	elif delta_x > 0 and delta_y == 0:
