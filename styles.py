@@ -1,5 +1,5 @@
-blue_tittle = '#54738F'
-font_tittle = ("Helvetica", 17, "bold")
+title_blue = '#54738F'
+title_font = ("Helvetica", 17, "bold")
 label_font = ("Helvetica", 12, "bold")
 button_font = ("Helvetica", 10)
 radio_font = ("Helvetica", 11)

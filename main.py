@@ -4,7 +4,7 @@ from ttkthemes import ThemedTk
 from tkinter import messagebox
 from tkinter import filedialog
 from utils.extract_coordinates import extract_coords_from_pm
-from utils.extract_coordinates import extrac_coord_from_list
+from utils.extract_coordinates import extract_coords_from_list
 from utils.create_tm import create_tables
 from openpyxl import Workbook
 from popups.instructions import instructions_window
@@ -19,46 +19,46 @@ window.resizable(False, False)
 
 #Variables:
 selected_format = IntVar()
-selected_format.set(1)#El PM por default.
-set_coordenadas = []
+selected_format.set(1)# El PM por defecto.
+parcel_polygons = []
 file_names = []
 
 #Widgets:
 inner_frame = ttk.Frame(window)
-tittle = ttk.Label(inner_frame, text = 'Tablas de Mensura', font = font_tittle, foreground = blue_tittle)
-descipcion_tm_text = """Con este programa usted podrá generar la Tabla de Mensura\no Cuadro de Construcción de una o varias parcelas en base a un archivo\nde texto (.txt) que contenga sus coordenadas, el cual puede ser\ningresado en dos formatos:\n\n1-El archivo que genera el comando <<PM>>.                                    \n2-Un archivo .txt con el texto que genera el comando <<LIST>>."""
-descipcion_tm = ttk.Label(inner_frame, text = descipcion_tm_text, font = button_font)
-format_choice_label = ttk.Label(inner_frame, text="Seleccione el formato de origen:", font=label_font, foreground = blue_tittle)
+title = ttk.Label(inner_frame, text = 'Tablas de Mensura', font = title_font, foreground = title_blue)
+description_text = """Con este programa usted podrá generar la Tabla de Mensura\no Cuadro de Construcción de una o varias parcelas en base a un archivo\nde texto (.txt) que contenga sus coordenadas, el cual puede ser\ningresado en dos formatos:\n\n1-El archivo que genera el comando <<PM>>.                                    \n2-Un archivo .txt con el texto que genera el comando <<LIST>>."""
+description_label = ttk.Label(inner_frame, text = description_text, font = button_font)
+format_choice_label = ttk.Label(inner_frame, text="Seleccione el formato de origen:", font=label_font, foreground = title_blue)
 pm_choice = ttk.Radiobutton(inner_frame, text="Comando <<PM>>", variable=selected_format, value=1)
 list_choice = ttk.Radiobutton(inner_frame, text="Comando <<LIST>>", variable=selected_format, value=2)
 
 #Callers:
 def upload_text():
-    global set_coordenadas
+    global parcel_polygons
     global file_names
-    set_coordenadas = []
+    parcel_polygons = []
     file_names = []
 
-    directions = filedialog.askopenfilename(title="Seleccione Archivo de Texto (.txt)", initialdir = "desktop", multiple = True, filetypes = (("Ficheros de Texto", "*.txt"), ("Todos los Ficheros", "*.*")))
+    paths = filedialog.askopenfilename(title="Seleccione Archivo de Texto (.txt)", initialdir = "desktop", multiple = True, filetypes = (("Ficheros de Texto", "*.txt"), ("Todos los Ficheros", "*.*")))
 
-    if directions == '':
+    if paths == '':
         return
     
     if selected_format.get() == 1:
-        for dir in directions:
-            current_coords = extract_coords_from_pm(dir)
+        for path in paths:
+            current_coords = extract_coords_from_pm(path)
             if not current_coords:
                 return
-            set_coordenadas.append(current_coords)
-            file_names.append(dir.split("/").pop())
+            parcel_polygons.append(current_coords)
+            file_names.append(path.split("/").pop())
 
     elif selected_format.get() == 2:
-        for dir in directions:
-            current_coords = extrac_coord_from_list(dir)
+        for path in paths:
+            current_coords = extract_coords_from_list(path)
             if not current_coords:
                 return
-            set_coordenadas.append(current_coords)
-            file_names.append(dir.split("/").pop())
+            parcel_polygons.append(current_coords)
+            file_names.append(path.split("/").pop())
             
     export_button["state"] = "active"
     messagebox.showinfo('Coordenadas Cargadas', 'Las coordenadas han sido cargadas exitosamente.')
@@ -66,24 +66,24 @@ def upload_text():
 
 def export_tables():
     
-    dir = filedialog.asksaveasfilename(defaultextension = ".xlsx", filetypes = (("Libro de Excel", "*.xlsx"), ("Todos los Ficheros", "*.*")))
+    path = filedialog.asksaveasfilename(defaultextension = ".xlsx", filetypes = (("Libro de Excel", "*.xlsx"), ("Todos los Ficheros", "*.*")))
     
-    if dir == '':
+    if path == '':
         return
     
     book = Workbook()
-    create_tables(book, file_names, set_coordenadas)
-    book.save(dir)
-    messagebox.showinfo("Hecho", "Las tablas han sido guardadas exitosamente en: {}".format(dir))
+    create_tables(book, file_names, parcel_polygons)
+    book.save(path)
+    messagebox.showinfo("Hecho", "Las tablas han sido guardadas exitosamente en: {}".format(path))
 
 ins_window = None
 dnt_window = None
 
-def open_window(comand):
+def open_window(command):
     global ins_window
     global dnt_window
     
-    if comand == "ins":
+    if command == "ins":
         if ins_window == None:
             ins_window = instructions_window()    
         else:
@@ -91,7 +91,7 @@ def open_window(comand):
             ins_window = instructions_window()
         return
 
-    if comand == "dnt":
+    if command == "dnt":
         if dnt_window == None:
             dnt_window = donations_window()
         else:
@@ -126,8 +126,8 @@ donate_button = ttk.Button(
                     command=lambda: open_window("dnt"))
 
 #Grid positions:
-tittle.grid(row = 0, column = 0, columnspan = 4, pady = 5)
-descipcion_tm.grid(row = 1, column = 0, columnspan = 4, rowspan = 5, padx = 10)
+title.grid(row = 0, column = 0, columnspan = 4, pady = 5)
+description_label.grid(row = 1, column = 0, columnspan = 4, rowspan = 5, padx = 10)
 format_choice_label.grid(row = 6, column = 0, columnspan = 4, pady=10)
 pm_choice.grid(row=7, column=0, columnspan=2,pady = 5)
 list_choice.grid(row=7, column=2, columnspan=2, pady = 5)

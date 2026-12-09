@@ -1,5 +1,5 @@
 from tkinter import Toplevel
-from styles import label_font, blue_tittle, button_font, btn_width
+from styles import label_font, title_blue, button_font, btn_width
 from tkinter import ttk
 
 def donations_window():
@@ -10,11 +10,11 @@ def donations_window():
     dnt_window.resizable(False, False)
     inner_frame = ttk.Frame(dnt_window)
 
-    tittle = ttk.Label(
+    title = ttk.Label(
         inner_frame,
         text="Donaciones",
         font=label_font,
-        foreground=blue_tittle
+        foreground=title_blue
     )
     
     body_text = ""
@@ -28,7 +28,7 @@ def donations_window():
     
     text = ttk.Label(inner_frame, text=body_text, font=button_font)    
     exit_btn = ttk.Button(inner_frame, text="ok : )", width=btn_width, command=lambda: dnt_window.destroy())
-    tittle.grid(row=0, column=0, columnspan=3, pady=5)
+    title.grid(row=0, column=0, columnspan=3, pady=5)
     text.grid(row=1, column=0, columnspan=3)
     exit_btn.grid(row=2, column=1)
     inner_frame.pack(padx=25, pady=10)
